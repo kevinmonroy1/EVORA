@@ -59,6 +59,10 @@ export async function uploadGuestPhotosAction(
     throw new Error("El invitado no pertenece a este evento.");
   }
 
+  if (guest.status === "blocked") {
+    throw new Error("Este invitado no tiene permiso para subir fotos.");
+  }
+
   const currentUploaded = guest.uploaded_count ?? 0;
   const maxAllowed = guest.max_allowed ?? event.max_photos_per_guest;
   const remainingCount = getRemainingPhotoCount(currentUploaded, maxAllowed);

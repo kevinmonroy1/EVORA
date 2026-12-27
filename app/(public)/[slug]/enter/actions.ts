@@ -1,5 +1,7 @@
 "use server";
 
+import { validateGuestName } from "@/server/services/guests.service";
+
 import { redirect } from "next/navigation";
 import { getPublicEventBySlug } from "@/server/repositories/public-events.repository";
 import { findOrCreateGuest } from "@/server/repositories/guests.repository";
@@ -8,7 +10,7 @@ export async function resolveGuestEntryAction(
   slug: string,
   formData: FormData
 ) {
-  const guestName = String(formData.get("guestName") ?? "").trim();
+  const guestName = validateGuestName(formData.get("guestName"));
 
   if (!guestName) {
     throw new Error("Debes escribir tu nombre para continuar.");

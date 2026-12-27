@@ -59,6 +59,7 @@ export default async function EnterPage({ params }: EnterPageProps) {
                 className="wedding-input"
                 required
                 minLength={2}
+                maxLength={100}
               />
             </div>
 
