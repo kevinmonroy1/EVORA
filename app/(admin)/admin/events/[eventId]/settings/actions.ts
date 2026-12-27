@@ -1,5 +1,7 @@
 "use server";
 
+import { requireAdmin } from "@/server/auth/session";
+
 import { revalidatePath } from "next/cache";
 import { updateEventDetails } from "@/server/repositories/events.repository";
 
@@ -7,6 +9,8 @@ export async function updateEventSettingsAction(
   eventId: string,
   formData: FormData
 ) {
+  await requireAdmin();
+
   const name = formData.get("name") as string;
   const coupleNames = formData.get("coupleNames") as string;
   const slug = formData.get("slug") as string;

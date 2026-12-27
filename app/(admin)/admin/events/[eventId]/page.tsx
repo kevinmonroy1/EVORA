@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/server/auth/session";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -14,6 +15,7 @@ interface AdminEventDetailPageProps {
 export default async function AdminEventDetailPage({
   params,
 }: AdminEventDetailPageProps) {
+  await requireAdmin();
   const { eventId } = await params;
 
   const event = await getEventById(eventId);

@@ -1,7 +1,9 @@
+import { requireAdmin } from "@/server/auth/session";
 import { createEventAction } from "./actions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export default function NewEventPage() {
+export default async function NewEventPage() {
+  await requireAdmin();
   return (
     <div className="mx-auto max-w-2xl">
       <Card>

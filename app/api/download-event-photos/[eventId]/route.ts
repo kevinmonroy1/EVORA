@@ -1,3 +1,4 @@
+import { getAdminUser } from "@/server/auth/session";
 import JSZip from "jszip";
 import { getUploadedPhotosByEvent } from "@/server/repositories/photos.repository";
 
@@ -6,6 +7,15 @@ interface RouteContext {
 }
 
 export async function GET(_request: Request, context: RouteContext) {
+  const admin = await getAdminUser();
+
+  if (!admin) {
+    return Response.json(
+      { error: "Acceso no autorizado." },
+      { status: 403 }
+    );
+  }
+
   const { eventId } = await context.params;
 
   const photos = await getUploadedPhotosByEvent(eventId);

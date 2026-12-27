@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/server/auth/session";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -16,6 +17,7 @@ export default async function EventAlbumPage({
   params,
   searchParams,
 }: PageProps) {
+  await requireAdmin();
   const { eventId } = await params;
   const { page: pageParam, search: searchParam } = await searchParams;
 

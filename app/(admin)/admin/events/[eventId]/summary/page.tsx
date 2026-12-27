@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/server/auth/session";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -31,6 +32,7 @@ function formatDate(dateValue: string | null) {
 export default async function AdminEventSummaryPage({
   params,
 }: AdminEventSummaryPageProps) {
+  await requireAdmin();
   const { eventId } = await params;
 
   const event = await getEventById(eventId);

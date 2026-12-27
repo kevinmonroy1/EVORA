@@ -1,10 +1,14 @@
 "use server";
 
+import { requireAdmin } from "@/server/auth/session";
+
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createEventSchema } from "@/lib/validators/event";
 
 export async function createEventAction(formData: FormData) {
+  await requireAdmin();
+
   const rawData = {
     name: formData.get("name"),
     coupleNames: formData.get("coupleNames"),

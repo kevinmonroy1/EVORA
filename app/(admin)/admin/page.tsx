@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/server/auth/session";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPublicEventBySlug } from "@/server/repositories/public-events.repository";
@@ -10,6 +11,7 @@ interface EventPublicPageProps {
 export default async function EventPublicPage({
   params,
 }: EventPublicPageProps) {
+  await requireAdmin();
   const { slug } = await params;
   const event = await getPublicEventBySlug(slug);
 
