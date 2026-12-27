@@ -1,3 +1,4 @@
+import { getTrustedPhotoUrl } from "@/server/services/storage.service";
 import { getAdminUser } from "@/server/auth/session";
 import JSZip from "jszip";
 import { getUploadedPhotosByEvent } from "@/server/repositories/photos.repository";
@@ -31,7 +32,15 @@ export async function GET(_request: Request, context: RouteContext) {
 
   for (const photo of photos) {
     try {
-      const response = await fetch(photo.public_url);
+      if (!photo.storage_path) continue;
+
+      const response = await fetch(
+        getTrustedPhotoUrl(photo.storage_path),
+        {
+          redirect: "error",
+          cache: "no-store",
+        }
+      );
 
       if (!response.ok) {
         continue;

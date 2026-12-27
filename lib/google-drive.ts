@@ -42,6 +42,7 @@ export async function uploadFromUrlToDrive(
 
   const response = await fetch(url, {
     cache: "no-store",
+    redirect: "error",
   });
 
   if (!response.ok) {

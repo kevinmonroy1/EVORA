@@ -2,6 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import {
+  validateStoragePath,
+  getTrustedPhotoUrl,
+  PHOTO_BUCKET,
+} from "@/server/services/storage.service";
+import {
   validatePhotoBatch,
   getRemainingPhotoCount,
 } from "@/server/services/photos.service";
@@ -64,6 +69,18 @@ export async function uploadGuestPhotosAction(
 
   validatePhotoBatch(filesData, currentUploaded, maxAllowed);
 
+  for (const file of filesData) {
+    validateStoragePath(file.storagePath, slug, guest.id);
+  }
+
+  const uniquePaths = new Set(
+    filesData.map((file) => file.storagePath)
+  );
+
+  if (uniquePaths.size !== filesData.length) {
+    throw new Error("Se detectaron fotografias duplicadas.");
+  }
+
   // 👉 CREAR REGISTROS
   const records = filesData.map((file) => ({
     eventId: event.id,
@@ -73,9 +90,9 @@ export async function uploadGuestPhotosAction(
     mimeType: file.type || null,
     extension: getFileExtension(file.name),
     sizeBytes: typeof file.size === "number" ? file.size : null,
-    storageBucket: "event-photos",
+    storageBucket: PHOTO_BUCKET,
     storagePath: file.storagePath,
-    publicUrl: file.publicUrl,
+    publicUrl: getTrustedPhotoUrl(file.storagePath),
   }));
 
   await createPhotoRecords(records);
@@ -84,7 +101,7 @@ export async function uploadGuestPhotosAction(
   for (const file of filesData) {
     try {
       await uploadFromUrlToDrive(
-        file.publicUrl,
+        getTrustedPhotoUrl(file.storagePath),
         file.name,
         file.type || "image/jpeg"
       );
