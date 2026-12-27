@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getEventById } from "@/server/repositories/events.repository";
 import { countGuestsByEvent } from "@/server/repositories/guests.repository";
@@ -29,7 +30,7 @@ export default async function AdminEventDetailPage({
     "http://localhost:3000";
 
   const publicEventUrl = `${baseUrl}/${event.slug}`;
-  const enterEventUrl = `${baseUrl}/${event.slug}/enter`;
+
 
   // 🔥 QR ahora apunta a la BIENVENIDA
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(
@@ -124,8 +125,11 @@ export default async function AdminEventDetailPage({
 
         <div className="mt-5 grid gap-6 lg:grid-cols-[240px,1fr] lg:items-start">
           <div className="rounded-3xl border bg-stone-50 p-4">
-            <img
+            <Image
               src={qrUrl}
+              width={220}
+              height={220}
+              unoptimized
               alt={`QR del evento ${event.name}`}
               className="mx-auto h-[220px] w-[220px]"
             />

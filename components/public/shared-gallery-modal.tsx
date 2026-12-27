@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 interface GalleryPhoto {
@@ -37,23 +37,25 @@ export default function SharedGalleryModal({
     setZoomed(false);
   }
 
-  function showPrev() {
+  const showPrev = useCallback(() => {
     if (selectedIndex === null || photos.length === 0) return;
+
     setZoomed(false);
     setSelectedIndex((prev) => {
       if (prev === null) return null;
       return prev === 0 ? photos.length - 1 : prev - 1;
     });
-  }
+  }, [selectedIndex, photos.length]);
 
-  function showNext() {
+  const showNext = useCallback(() => {
     if (selectedIndex === null || photos.length === 0) return;
+
     setZoomed(false);
     setSelectedIndex((prev) => {
       if (prev === null) return null;
       return prev === photos.length - 1 ? 0 : prev + 1;
     });
-  }
+  }, [selectedIndex, photos.length]);
 
   function toggleZoom() {
     setZoomed((prev) => !prev);
@@ -106,7 +108,7 @@ export default function SharedGalleryModal({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedIndex, photos.length]);
+  }, [selectedIndex, showNext, showPrev]);
 
   return (
     <>

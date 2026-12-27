@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useRef, useState, useTransition } from "react";
 import { uploadGuestPhotosAction } from "@/app/(public)/[slug]/upload/actions";
 import { createClient } from "@/lib/supabase/client";
@@ -92,7 +93,7 @@ export default function PhotoUploadClient({
     });
   }
 
-  async function uploadSingleFile(supabase: any, file: File) {
+  async function uploadSingleFile(supabase: ReturnType<typeof createClient>, file: File) {
     const extension = getFileExtension(file.name);
     const safeExtension = extension ? `.${extension}` : "";
     const fileName = `${crypto.randomUUID()}${safeExtension}`;
@@ -149,7 +150,7 @@ export default function PhotoUploadClient({
         setTimeout(() => {
           window.location.reload();
         }, 1200);
-      } catch (error) {
+      } catch {
         setMessage("Ocurrió un error al subir las fotos.");
       }
     });
@@ -265,8 +266,11 @@ export default function PhotoUploadClient({
                   exit={{ opacity: 0 }}
                   className="overflow-hidden rounded-2xl border border-[var(--color-border-soft)] bg-white shadow-sm"
                 >
-                  <img
+                  <Image
                     src={image.previewUrl}
+                    width={320}
+                    height={128}
+                    unoptimized
                     alt={image.file.name}
                     className="h-32 w-full object-cover"
                   />
