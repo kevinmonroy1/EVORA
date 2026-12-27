@@ -1,6 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import {
+  validatePhotoBatch,
+  getRemainingPhotoCount,
+} from "@/server/services/photos.service";
 import { redirect } from "next/navigation";
 import { getPublicEventBySlug } from "@/server/repositories/public-events.repository";
 import {
@@ -40,6 +44,10 @@ export async function uploadGuestPhotosAction(
     throw new Error("El evento no existe.");
   }
 
+  if (!event.is_active) {
+    throw new Error("El evento no se encuentra activo.");
+  }
+
   const guest = await getGuestById(guestId);
 
   if (!guest || guest.event_id !== event.id) {
@@ -48,15 +56,13 @@ export async function uploadGuestPhotosAction(
 
   const currentUploaded = guest.uploaded_count ?? 0;
   const maxAllowed = guest.max_allowed ?? event.max_photos_per_guest;
-  const remainingCount = Math.max(maxAllowed - currentUploaded, 0);
+  const remainingCount = getRemainingPhotoCount(currentUploaded, maxAllowed);
 
   if (remainingCount <= 0) {
     redirect(`/${slug}/done`);
   }
 
-  if (filesData.length > remainingCount) {
-    throw new Error(`Solo puedes subir ${remainingCount} foto(s) más.`);
-  }
+  validatePhotoBatch(filesData, currentUploaded, maxAllowed);
 
   // 👉 CREAR REGISTROS
   const records = filesData.map((file) => ({

@@ -1,6 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import {
+  ALLOWED_IMAGE_TYPES,
+  validatePhotoBatch,
+  getRemainingPhotoCount,
+} from "@/server/services/photos.service";
 import { useMemo, useRef, useState, useTransition } from "react";
 import { uploadGuestPhotosAction } from "@/app/(public)/[slug]/upload/actions";
 import { createClient } from "@/lib/supabase/client";
@@ -38,7 +43,7 @@ export default function PhotoUploadClient({
   const [message, setMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const remainingCount = Math.max(maxAllowed - uploadedCount, 0);
+  const remainingCount = getRemainingPhotoCount(uploadedCount, maxAllowed);
   const totalSelected = selectedImages.length;
   const availableToSelect = Math.max(remainingCount - totalSelected, 0);
 
@@ -64,11 +69,23 @@ export default function PhotoUploadClient({
 
     const incomingFiles = Array.from(files);
 
-    const imageFiles = incomingFiles.filter((file) =>
-      file.type.startsWith("image/")
-    );
+    try {
+      validatePhotoBatch(
+        incomingFiles,
+        uploadedCount + totalSelected,
+        maxAllowed
+      );
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Archivos invalidos."
+      );
+      event.target.value = "";
+      return;
+    }
 
-    const allowedFiles = imageFiles.slice(0, availableToSelect);
+    const allowedFiles = incomingFiles;
 
     const mappedFiles: SelectedImage[] = allowedFiles.map((file) => ({
       id: crypto.randomUUID(),
@@ -130,6 +147,12 @@ export default function PhotoUploadClient({
       const supabase = createClient();
 
       try {
+        validatePhotoBatch(
+          selectedImages.map((image) => image.file),
+          uploadedCount,
+          maxAllowed
+        );
+
         const filesData = [];
 
         for (const image of selectedImages) {
@@ -196,7 +219,7 @@ export default function PhotoUploadClient({
         <input
           ref={inputRef}
           type="file"
-          accept="image/*"
+          accept={ALLOWED_IMAGE_TYPES.join(",")}
           multiple
           className="hidden"
           onChange={handleFileChange}
