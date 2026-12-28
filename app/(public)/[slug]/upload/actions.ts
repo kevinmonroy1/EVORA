@@ -1,5 +1,7 @@
 "use server";
 
+import { getGuestIdentity } from "@/server/auth/guest-session";
+
 import { revalidatePath } from "next/cache";
 import {
   validateStoragePath,
@@ -53,7 +55,17 @@ export async function uploadGuestPhotosAction(
     throw new Error("El evento no se encuentra activo.");
   }
 
+  const user = await getGuestIdentity();
+
+  if (!user) {
+    throw new Error("Sesion de invitado no disponible.");
+  }
+
   const guest = await getGuestById(guestId);
+
+  if (!guest || guest.auth_user_id !== user.id) {
+    throw new Error("No tienes permiso para realizar esta carga.");
+  }
 
   if (!guest || guest.event_id !== event.id) {
     throw new Error("El invitado no pertenece a este evento.");

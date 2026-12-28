@@ -4,7 +4,8 @@ import { validateGuestName } from "@/server/services/guests.service";
 
 import { redirect } from "next/navigation";
 import { getPublicEventBySlug } from "@/server/repositories/public-events.repository";
-import { findOrCreateGuest } from "@/server/repositories/guests.repository";
+import { ensureGuestIdentity } from "@/server/auth/guest-session";
+import { findOrCreateAuthenticatedGuest } from "@/server/repositories/guest-session.repository";
 
 export async function resolveGuestEntryAction(
   slug: string,
@@ -16,6 +17,7 @@ export async function resolveGuestEntryAction(
     throw new Error("Debes escribir tu nombre para continuar.");
   }
 
+  const user = await ensureGuestIdentity();
   const event = await getPublicEventBySlug(slug);
 
   if (!event) {
@@ -26,8 +28,9 @@ export async function resolveGuestEntryAction(
     redirect(`/${slug}/closed`);
   }
 
-  const guest = await findOrCreateGuest(
+  const guest = await findOrCreateAuthenticatedGuest(
     event.id,
+    user.id,
     guestName,
     event.max_photos_per_guest
   );
