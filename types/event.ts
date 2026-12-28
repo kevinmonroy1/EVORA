@@ -14,3 +14,14 @@ export interface EventItem {
   createdAt: string;
   updatedAt: string;
 }
+export interface PublicEvent {
+  id: string;
+  slug: string;
+  name: string;
+  couple_names: string;
+  welcome_message: string | null;
+  status: EventStatus;
+  is_active: boolean;
+  max_photos_per_guest: number;
+  shared_gallery_enabled: boolean;
+}
