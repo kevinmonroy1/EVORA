@@ -32,6 +32,7 @@ export async function createEventAction(formData: FormData) {
     couple_names: parsed.data.coupleNames,
     slug: parsed.data.slug,
     status: parsed.data.status,
+    is_active: parsed.data.status === "active",
     template_style: parsed.data.templateStyle,
     max_photos_per_guest: parsed.data.maxPhotosPerGuest,
     shared_gallery_enabled: parsed.data.sharedGalleryEnabled,

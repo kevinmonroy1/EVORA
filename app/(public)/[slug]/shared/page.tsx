@@ -50,7 +50,7 @@ export default async function SharedPage({
 
   const parsedOffset = Number(offset ?? "0");
   const currentOffset =
-    Number.isNaN(parsedOffset) || parsedOffset < 0 ? 0 : parsedOffset;
+    !Number.isSafeInteger(parsedOffset) || parsedOffset < 0 ? 0 : parsedOffset;
 
   let guest = null;
   let guestUploadedPhotos: Awaited<ReturnType<typeof getUploadedPhotosByGuest>> =

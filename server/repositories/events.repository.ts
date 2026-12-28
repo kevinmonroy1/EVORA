@@ -36,6 +36,7 @@ export async function updateEventStatus(eventId: string, isActive: boolean) {
     .from("events")
     .update({
       is_active: isActive,
+      status: isActive ? "active" : "closed",
       updated_at: new Date().toISOString(),
     })
     .eq("id", eventId)
@@ -69,6 +70,7 @@ export async function updateEventDetails(
       max_photos_per_guest: input.maxPhotosPerGuest,
       shared_gallery_enabled: input.sharedGalleryEnabled,
       is_active: input.isActive,
+      status: input.isActive ? "active" : "closed",
       updated_at: new Date().toISOString(),
     })
     .eq("id", eventId)

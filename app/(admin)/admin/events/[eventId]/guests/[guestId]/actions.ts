@@ -23,7 +23,7 @@ export async function deleteGuestPhotoAction(
 
   const guest = await getGuestById(guestId);
 
-  if (!guest) {
+  if (!guest || guest.event_id !== eventId) {
     throw new Error("El invitado no existe.");
   }
 
@@ -70,7 +70,7 @@ export async function deleteGuestAction(eventId: string, guestId: string) {
 
   const guest = await getGuestById(guestId);
 
-  if (!guest) {
+  if (!guest || guest.event_id !== eventId) {
     throw new Error("El invitado no existe.");
   }
 
