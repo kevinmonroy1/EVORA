@@ -1,5 +1,7 @@
+﻿import { redirect } from "next/navigation";
 import { requireAdmin } from "@/server/auth/session";
+
 export default async function Page() {
   await requireAdmin();
-  return <div>Página en construcción</div>;
+  redirect("/admin/events/new");
 }

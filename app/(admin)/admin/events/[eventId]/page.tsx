@@ -1,3 +1,4 @@
+import QRCode from "qrcode";
 import { requireAdmin } from "@/server/auth/session";
 import Link from "next/link";
 import Image from "next/image";
@@ -35,9 +36,11 @@ export default async function AdminEventDetailPage({
 
 
   // 🔥 QR ahora apunta a la BIENVENIDA
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(
-    publicEventUrl
-  )}`;
+  const qrUrl = await QRCode.toDataURL(publicEventUrl, {
+    width: 440,
+    margin: 2,
+    errorCorrectionLevel: "M",
+  });
 
   const toggleStatusAction = toggleEventStatusAction.bind(
     null,
@@ -158,12 +161,12 @@ export default async function AdminEventDetailPage({
               <CopyButton text={publicEventUrl} />
 
               <a
-                href={qrUrl}
+                href={qrUrl} download="event-qr.png"
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-2xl border px-4 py-3 text-stone-800"
               >
-                Abrir QR
+                Descargar QR
               </a>
             </div>
           </div>

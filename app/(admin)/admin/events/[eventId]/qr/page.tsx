@@ -1,5 +1,12 @@
+﻿import { redirect } from "next/navigation";
 import { requireAdmin } from "@/server/auth/session";
-export default async function Page() {
+
+interface PageProps {
+  params: Promise<{ eventId: string }>;
+}
+
+export default async function Page({ params }: PageProps) {
   await requireAdmin();
-  return <div>Página en construcción</div>;
+  const { eventId } = await params;
+  redirect(`/admin/events/${eventId}`);
 }
