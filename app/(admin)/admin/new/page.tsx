@@ -1,3 +1,7 @@
-export default function Page() {
-  return <div>Página en construcción</div>;
+﻿import { redirect } from "next/navigation";
+import { requireAdmin } from "@/server/auth/session";
+
+export default async function Page() {
+  await requireAdmin();
+  redirect("/admin/events/new");
 }

@@ -1,8 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, type HTMLMotionProps } from "framer-motion";
 
-export default function GoldButton(props: any) {
+export default function GoldButton(props: HTMLMotionProps<"button">) {
   return (
     <motion.button
       type={props.type || "button"}

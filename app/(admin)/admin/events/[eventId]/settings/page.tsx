@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/server/auth/session";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEventById } from "@/server/repositories/events.repository";
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export default async function SettingsPage({ params }: Props) {
+  await requireAdmin();
   const { eventId } = await params;
 
   const event = await getEventById(eventId);

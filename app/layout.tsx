@@ -18,8 +18,8 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Recuerdos Boda",
-  description: "Plataforma para compartir recuerdos y fotografías del evento.",
+  title: "EVORA | Event Management",
+  description: "Gestion de eventos y recuerdos compartidos.",
 };
 
 export default function RootLayout({

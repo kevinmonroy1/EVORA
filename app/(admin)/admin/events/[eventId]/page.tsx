@@ -1,4 +1,7 @@
+import QRCode from "qrcode";
+import { requireAdmin } from "@/server/auth/session";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getEventById } from "@/server/repositories/events.repository";
 import { countGuestsByEvent } from "@/server/repositories/guests.repository";
@@ -13,6 +16,7 @@ interface AdminEventDetailPageProps {
 export default async function AdminEventDetailPage({
   params,
 }: AdminEventDetailPageProps) {
+  await requireAdmin();
   const { eventId } = await params;
 
   const event = await getEventById(eventId);
@@ -29,12 +33,14 @@ export default async function AdminEventDetailPage({
     "http://localhost:3000";
 
   const publicEventUrl = `${baseUrl}/${event.slug}`;
-  const enterEventUrl = `${baseUrl}/${event.slug}/enter`;
+
 
   // 🔥 QR ahora apunta a la BIENVENIDA
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(
-    publicEventUrl
-  )}`;
+  const qrUrl = await QRCode.toDataURL(publicEventUrl, {
+    width: 440,
+    margin: 2,
+    errorCorrectionLevel: "M",
+  });
 
   const toggleStatusAction = toggleEventStatusAction.bind(
     null,
@@ -83,6 +89,22 @@ export default async function AdminEventDetailPage({
         </div>
       </section>
 
+      <section className="grid gap-3 sm:grid-cols-3">
+        {[
+          { route: "incidents", label: "Incidencias" },
+          { route: "test-mode", label: "Verificar pantallas" },
+          { route: "trash", label: "Papelera" },
+        ].map((item) => (
+          <Link
+            key={item.route}
+            href={`/admin/events/${event.id}/${item.route}`}
+            className="rounded-2xl border bg-white p-4 text-center text-sm font-medium hover:bg-stone-50"
+          >
+            {item.label}
+          </Link>
+        ))}
+      </section>
+
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-3xl border bg-white p-5 shadow-sm">
           <p className="text-sm text-stone-500">Invitados</p>
@@ -124,8 +146,11 @@ export default async function AdminEventDetailPage({
 
         <div className="mt-5 grid gap-6 lg:grid-cols-[240px,1fr] lg:items-start">
           <div className="rounded-3xl border bg-stone-50 p-4">
-            <img
+            <Image
               src={qrUrl}
+              width={220}
+              height={220}
+              unoptimized
               alt={`QR del evento ${event.name}`}
               className="mx-auto h-[220px] w-[220px]"
             />
@@ -152,12 +177,12 @@ export default async function AdminEventDetailPage({
               <CopyButton text={publicEventUrl} />
 
               <a
-                href={qrUrl}
+                href={qrUrl} download="event-qr.png"
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-2xl border px-4 py-3 text-stone-800"
               >
-                Abrir QR
+                Descargar QR
               </a>
             </div>
           </div>

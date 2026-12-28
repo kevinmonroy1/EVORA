@@ -1,16 +1,17 @@
-import { createClient } from "@/lib/supabase/server";
+﻿import { createClient } from "@/lib/supabase/server";
+import type { PublicEvent } from "@/types/event";
 
-export async function getPublicEventBySlug(slug: string) {
+export async function getPublicEventBySlug(
+  slug: string
+): Promise<PublicEvent | null> {
   const supabase = await createClient();
 
   const { data, error } = await supabase
-    .from("events")
-    .select("*")
-    .eq("slug", slug)
-    .eq("is_deleted", false)
-    .single();
+    .rpc("get_public_event", { event_slug: slug })
+    .maybeSingle()
+    .overrideTypes<PublicEvent, { merge: false }>();
 
-  if (error) {
+  if (error || !data) {
     return null;
   }
 

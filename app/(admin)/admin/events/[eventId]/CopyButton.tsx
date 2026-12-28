@@ -5,7 +5,7 @@ export default function CopyButton({ text }: { text: string }) {
     try {
       await navigator.clipboard.writeText(text);
       alert("Link copiado");
-    } catch (error) {
+    } catch {
       alert("Error al copiar");
     }
   };

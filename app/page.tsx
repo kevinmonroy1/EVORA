@@ -1,83 +1,100 @@
-import Link from "next/link";
+﻿import Link from "next/link";
+import {
+  ArrowUpRight,
+  CalendarDays,
+  QrCode,
+  Images,
+  Diamond,
+} from "lucide-react";
+
+const features = [
+  {
+    icon: CalendarDays,
+    title: "Gestion de eventos",
+    description:
+      "Organiza tus eventos y administra la participacion de los invitados.",
+  },
+  {
+    icon: QrCode,
+    title: "Acceso mediante QR",
+    description:
+      "Simplifica el acceso de los invitados mediante codigos QR.",
+  },
+  {
+    icon: Images,
+    title: "Recuerdos compartidos",
+    description:
+      "Reune las fotografias y conserva los momentos especiales.",
+  },
+];
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-stone-50">
-      <div className="mx-auto max-w-5xl px-6 py-12">
-        <section className="rounded-3xl border bg-white p-8 shadow-sm">
-          <p className="text-sm uppercase tracking-[0.2em] text-stone-500">
-            Panel principal
+    <main className="min-h-screen bg-[#101112] text-[#F5F2EC]">
+      <div className="mx-auto max-w-6xl px-6">
+        <header className="flex items-center justify-between border-b border-white/10 py-6">
+          <Link href="/" className="flex items-center gap-3">
+            <Diamond className="h-7 w-7 text-[#D8BD8B]" />
+            <span className="text-xl font-medium tracking-[0.3em] text-[#D8BD8B]">
+              EVORA
+            </span>
+          </Link>
+
+          <Link
+            href="/login"
+            className="rounded-xl border border-[#D8BD8B]/40 px-4 py-2 text-sm text-[#D8BD8B] transition hover:bg-white/5"
+          >
+            Iniciar sesión
+          </Link>
+        </header>
+
+        <section className="mx-auto max-w-3xl py-24 text-center md:py-32">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#D8BD8B]">
+            Event Management Platform
           </p>
 
-          <h1 className="mt-3 text-3xl font-semibold text-stone-900">
-            Recuerdos Boda
+          <h1 className="mt-8 text-5xl leading-tight md:text-7xl">
+            Grandes momentos.
+            <span className="block text-[#D8BD8B]">
+              Recuerdos eternos.
+            </span>
           </h1>
 
-          <p className="mt-3 max-w-2xl text-stone-600">
-            Desde aquí puedes administrar tus eventos, crear nuevos y revisar
-            los invitados registrados dentro de cada evento.
+          <p className="mx-auto mt-6 max-w-xl leading-8 text-stone-400">
+            Gestiona eventos y reúne los recuerdos de quienes
+            los hacen especiales, en un solo lugar.
           </p>
-        </section>
-
-        <section className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <Link
-            href="/admin/events"
-            className="rounded-3xl border bg-white p-6 shadow-sm transition hover:bg-stone-100"
-          >
-            <p className="text-sm uppercase tracking-[0.15em] text-stone-500">
-              Administración
-            </p>
-            <h2 className="mt-2 text-xl font-semibold text-stone-900">
-              Ver eventos
-            </h2>
-            <p className="mt-2 text-sm text-stone-600">
-              Entra al listado completo de eventos y administra cada uno.
-            </p>
-          </Link>
-
-          <Link
-            href="/admin/events/new"
-            className="rounded-3xl border bg-white p-6 shadow-sm transition hover:bg-stone-100"
-          >
-            <p className="text-sm uppercase tracking-[0.15em] text-stone-500">
-              Nuevo
-            </p>
-            <h2 className="mt-2 text-xl font-semibold text-stone-900">
-              Crear evento
-            </h2>
-            <p className="mt-2 text-sm text-stone-600">
-              Crea un nuevo evento con su nombre, slug y configuración inicial.
-            </p>
-          </Link>
 
           <Link
             href="/admin/events"
-            className="rounded-3xl border bg-white p-6 shadow-sm transition hover:bg-stone-100"
+            className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#D8BD8B] px-6 py-4 font-medium text-[#101112] transition hover:bg-[#E7D1A9]"
           >
-            <p className="text-sm uppercase tracking-[0.15em] text-stone-500">
-              Invitados
-            </p>
-            <h2 className="mt-2 text-xl font-semibold text-stone-900">
-              Ver usuarios
-            </h2>
-            <p className="mt-2 text-sm text-stone-600">
-              Entra a un evento y desde allí revisa o elimina invitados
-              registrados.
-            </p>
+            Acceder al panel
+            <ArrowUpRight className="h-4 w-4" />
           </Link>
         </section>
 
-        <section className="mt-6 rounded-3xl border bg-white p-8 shadow-sm">
-          <h2 className="text-xl font-semibold text-stone-900">
-            Cómo usar este panel
-          </h2>
-
-          <div className="mt-4 space-y-3 text-stone-600">
-            <p>1. Entra a “Ver eventos”.</p>
-            <p>2. Selecciona el evento que quieres administrar.</p>
-            <p>3. Desde allí puedes ver resumen, álbum, QR, invitados y ajustes.</p>
-          </div>
+        <section className="grid gap-4 pb-20 md:grid-cols-3">
+          {features.map((feature) => (
+            <article
+              key={feature.title}
+              className="rounded-2xl border border-white/10 bg-[#191A1C] p-7 transition hover:border-[#D8BD8B]/40"
+            >
+              <feature.icon className="h-8 w-8 text-[#D8BD8B]" />
+              <h2 className="mt-5 text-xl">
+                {feature.title}
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-stone-400">
+                {feature.description}
+              </p>
+            </article>
+          ))}
         </section>
+
+        <footer className="flex flex-col gap-3 border-t border-white/10 py-8 text-xs text-stone-400 sm:flex-row sm:justify-between">
+          <p>EVORA - Connecting people through moments.</p>
+          <p>Developed by Kevin Monroy</p>
+        </footer>
       </div>
     </main>
   );

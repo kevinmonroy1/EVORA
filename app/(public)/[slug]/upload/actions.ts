@@ -1,6 +1,17 @@
 "use server";
 
+import { getGuestIdentity } from "@/server/auth/guest-session";
+
 import { revalidatePath } from "next/cache";
+import {
+  validateStoragePath,
+  getTrustedPhotoUrl,
+  PHOTO_BUCKET,
+} from "@/server/services/storage.service";
+import {
+  validatePhotoBatch,
+  getRemainingPhotoCount,
+} from "@/server/services/photos.service";
 import { redirect } from "next/navigation";
 import { getPublicEventBySlug } from "@/server/repositories/public-events.repository";
 import {
@@ -40,22 +51,50 @@ export async function uploadGuestPhotosAction(
     throw new Error("El evento no existe.");
   }
 
+  if (!event.is_active) {
+    throw new Error("El evento no se encuentra activo.");
+  }
+
+  const user = await getGuestIdentity();
+
+  if (!user) {
+    throw new Error("Sesion de invitado no disponible.");
+  }
+
   const guest = await getGuestById(guestId);
+
+  if (!guest || guest.auth_user_id !== user.id) {
+    throw new Error("No tienes permiso para realizar esta carga.");
+  }
 
   if (!guest || guest.event_id !== event.id) {
     throw new Error("El invitado no pertenece a este evento.");
   }
 
+  if (guest.status === "blocked") {
+    throw new Error("Este invitado no tiene permiso para subir fotos.");
+  }
+
   const currentUploaded = guest.uploaded_count ?? 0;
   const maxAllowed = guest.max_allowed ?? event.max_photos_per_guest;
-  const remainingCount = Math.max(maxAllowed - currentUploaded, 0);
+  const remainingCount = getRemainingPhotoCount(currentUploaded, maxAllowed);
 
   if (remainingCount <= 0) {
     redirect(`/${slug}/done`);
   }
 
-  if (filesData.length > remainingCount) {
-    throw new Error(`Solo puedes subir ${remainingCount} foto(s) más.`);
+  validatePhotoBatch(filesData, currentUploaded, maxAllowed);
+
+  for (const file of filesData) {
+    validateStoragePath(file.storagePath, slug, guest.id);
+  }
+
+  const uniquePaths = new Set(
+    filesData.map((file) => file.storagePath)
+  );
+
+  if (uniquePaths.size !== filesData.length) {
+    throw new Error("Se detectaron fotografias duplicadas.");
   }
 
   // 👉 CREAR REGISTROS
@@ -67,9 +106,9 @@ export async function uploadGuestPhotosAction(
     mimeType: file.type || null,
     extension: getFileExtension(file.name),
     sizeBytes: typeof file.size === "number" ? file.size : null,
-    storageBucket: "event-photos",
+    storageBucket: PHOTO_BUCKET,
     storagePath: file.storagePath,
-    publicUrl: file.publicUrl,
+    publicUrl: getTrustedPhotoUrl(file.storagePath),
   }));
 
   await createPhotoRecords(records);
@@ -78,7 +117,7 @@ export async function uploadGuestPhotosAction(
   for (const file of filesData) {
     try {
       await uploadFromUrlToDrive(
-        file.publicUrl,
+        getTrustedPhotoUrl(file.storagePath),
         file.name,
         file.type || "image/jpeg"
       );

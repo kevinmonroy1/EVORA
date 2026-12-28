@@ -1,8 +1,10 @@
+import { requireAdmin } from "@/server/auth/session";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { getAllEvents } from "@/server/repositories/events.repository";
 
 export default async function EventsPage() {
+  await requireAdmin();
   const events = await getAllEvents();
 
   const totalEvents = events.length;

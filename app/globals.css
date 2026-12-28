@@ -54,68 +54,68 @@
 
 :root {
   /* Wedding palette */
-  --color-bg: #f8f6f2;
+  --color-bg: #f5f2ec;
   --color-surface: rgba(255, 255, 255, 0.96);
   --color-surface-strong: #ffffff;
   --color-border-soft: #e9dfcf;
 
-  --color-primary: #0f5c53;
-  --color-primary-hover: #0c4a43;
-  --color-primary-light: #15816f;
-  --color-primary-soft: #e8f3f0;
+  --color-primary: #101112;
+  --color-primary-hover: #191a1c;
+  --color-primary-light: #343434;
+  --color-primary-soft: #f0ebe1;
 
-  --color-gold: #c9a35f;
+  --color-gold: #d8bd8b;
   --color-gold-soft: rgba(201, 163, 95, 0.16);
 
-  --color-title: #14323a;
+  --color-title: #101112;
   --color-text: #66656b;
   --color-text-soft: #8a8790;
   --color-white: #ffffff;
 
   /* shadcn variables */
-  --background: #f8f6f2;
-  --foreground: #14323a;
+  --background: #f5f2ec;
+  --foreground: #101112;
 
   --card: #ffffff;
-  --card-foreground: #14323a;
+  --card-foreground: #101112;
 
   --popover: #ffffff;
-  --popover-foreground: #14323a;
+  --popover-foreground: #101112;
 
-  --primary: #0f5c53;
+  --primary: #101112;
   --primary-foreground: #ffffff;
 
   --secondary: #f6f1e8;
-  --secondary-foreground: #14323a;
+  --secondary-foreground: #101112;
 
   --muted: #f6f1e8;
   --muted-foreground: #66656b;
 
   --accent: #faf5ec;
-  --accent-foreground: #0f5c53;
+  --accent-foreground: #101112;
 
   --destructive: #b42318;
 
   --border: #e7dfd2;
   --input: #e7dfd2;
-  --ring: #c9a35f;
+  --ring: #d8bd8b;
 
-  --chart-1: #0f5c53;
-  --chart-2: #15816f;
-  --chart-3: #c9a35f;
+  --chart-1: #101112;
+  --chart-2: #343434;
+  --chart-3: #d8bd8b;
   --chart-4: #b88d43;
   --chart-5: #66656b;
 
   --radius: 0.9rem;
 
   --sidebar: #ffffff;
-  --sidebar-foreground: #14323a;
-  --sidebar-primary: #0f5c53;
+  --sidebar-foreground: #101112;
+  --sidebar-primary: #101112;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #faf5ec;
-  --sidebar-accent-foreground: #0f5c53;
+  --sidebar-accent-foreground: #101112;
   --sidebar-border: #e7dfd2;
-  --sidebar-ring: #c9a35f;
+  --sidebar-ring: #d8bd8b;
 }
 
 .dark {
@@ -176,7 +176,7 @@
     font-family: var(--font-geist-sans), sans-serif;
     background:
       radial-gradient(circle at top, rgba(201, 163, 95, 0.08), transparent 28%),
-      linear-gradient(180deg, #ffffff 0%, #f8f6f2 100%);
+      linear-gradient(180deg, #ffffff 0%, #f5f2ec 100%);
     color: var(--color-text);
     min-height: 100vh;
   }
@@ -192,7 +192,7 @@
   }
 
   ::selection {
-    background: rgba(15, 92, 83, 0.14);
+    background: rgba(16, 17, 18, 0.14);
     color: var(--color-title);
   }
 }
@@ -209,7 +209,7 @@
     pointer-events: none;
     background:
       radial-gradient(circle at 15% 20%, rgba(201, 163, 95, 0.06), transparent 18%),
-      radial-gradient(circle at 85% 10%, rgba(15, 92, 83, 0.05), transparent 16%),
+      radial-gradient(circle at 85% 10%, rgba(16, 17, 18, 0.05), transparent 16%),
       radial-gradient(circle at 50% 100%, rgba(201, 163, 95, 0.04), transparent 18%);
     z-index: 0;
   }
@@ -289,11 +289,11 @@
     min-height: 56px;
     border-radius: 999px;
     padding-inline: 1.5rem;
-    background: linear-gradient(180deg, #127061 0%, #0f5c53 100%);
+    background: linear-gradient(180deg, #292a2c 0%, #101112 100%);
     color: white;
     font-weight: 600;
     box-shadow:
-      0 10px 22px rgba(15, 92, 83, 0.2),
+      0 10px 22px rgba(16, 17, 18, 0.2),
       inset 0 1px 0 rgba(255, 255, 255, 0.16);
     transition:
       transform 0.2s ease,
@@ -303,9 +303,9 @@
 
   .wedding-button-primary:hover {
     transform: translateY(-1px);
-    background: linear-gradient(180deg, #15816f 0%, #0c4f48 100%);
+    background: linear-gradient(180deg, #343434 0%, #191a1c 100%);
     box-shadow:
-      0 14px 28px rgba(15, 92, 83, 0.24),
+      0 14px 28px rgba(16, 17, 18, 0.24),
       inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
 
@@ -388,12 +388,12 @@
     border-radius: 999px;
     background: linear-gradient(
       90deg,
-      #c9a35f 0%,
+      #d8bd8b 0%,
       #b88d43 24%,
-      #19806f 68%,
-      #0f5c53 100%
+      #343434 68%,
+      #101112 100%
     );
-    box-shadow: 0 4px 12px rgba(15, 92, 83, 0.18);
+    box-shadow: 0 4px 12px rgba(16, 17, 18, 0.18);
     transition: width 0.35s ease;
   }
 

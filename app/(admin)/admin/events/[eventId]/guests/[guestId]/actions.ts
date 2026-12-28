@@ -1,5 +1,7 @@
 "use server";
 
+import { requireAdmin } from "@/server/auth/session";
+
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -17,9 +19,11 @@ export async function deleteGuestPhotoAction(
   guestId: string,
   photoId: string
 ) {
+  await requireAdmin();
+
   const guest = await getGuestById(guestId);
 
-  if (!guest) {
+  if (!guest || guest.event_id !== eventId) {
     throw new Error("El invitado no existe.");
   }
 
@@ -60,11 +64,13 @@ export async function deleteGuestPhotoAction(
 }
 
 export async function deleteGuestAction(eventId: string, guestId: string) {
+  await requireAdmin();
+
   const supabase = await createClient();
 
   const guest = await getGuestById(guestId);
 
-  if (!guest) {
+  if (!guest || guest.event_id !== eventId) {
     throw new Error("El invitado no existe.");
   }
 

@@ -1,13 +1,7 @@
+import { normalizeGuestName } from "@/server/services/guests.service";
 import { createClient } from "@/lib/supabase/server";
 
-function normalizeGuestName(name: string) {
-  return name
-    .trim()
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, " ");
-}
+
 
 export async function findGuestByName(eventId: string, name: string) {
   const supabase = await createClient();

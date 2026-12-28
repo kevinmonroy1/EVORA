@@ -233,3 +233,18 @@ export async function getUploadedPhotosByEventPaginatedWithGuest(
     total: count ?? 0,
   };
 }
+export async function countFailedPhotosByEvent(eventId: string) {
+  const supabase = await createClient();
+
+  const { count, error } = await supabase
+    .from("photos")
+    .select("id", { count: "exact", head: true })
+    .eq("event_id", eventId)
+    .eq("upload_status", "failed");
+
+  if (error) {
+    throw new Error("No se pudieron consultar las incidencias.");
+  }
+
+  return count ?? 0;
+}

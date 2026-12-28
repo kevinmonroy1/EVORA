@@ -1,5 +1,7 @@
 "use server";
 
+import { requireAdmin } from "@/server/auth/session";
+
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -17,6 +19,8 @@ export async function deleteEventAlbumPhotoAction(
   guestId: string,
   photoId: string
 ) {
+  await requireAdmin();
+
   const guest = await getGuestById(guestId);
 
   if (!guest) {
