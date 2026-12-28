@@ -89,6 +89,22 @@ export default async function AdminEventDetailPage({
         </div>
       </section>
 
+      <section className="grid gap-3 sm:grid-cols-3">
+        {[
+          { route: "incidents", label: "Incidencias" },
+          { route: "test-mode", label: "Verificar pantallas" },
+          { route: "trash", label: "Papelera" },
+        ].map((item) => (
+          <Link
+            key={item.route}
+            href={`/admin/events/${event.id}/${item.route}`}
+            className="rounded-2xl border bg-white p-4 text-center text-sm font-medium hover:bg-stone-50"
+          >
+            {item.label}
+          </Link>
+        ))}
+      </section>
+
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-3xl border bg-white p-5 shadow-sm">
           <p className="text-sm text-stone-500">Invitados</p>
