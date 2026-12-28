@@ -1,4 +1,4 @@
-﻿import { loginAction } from "./actions";
+import { loginAction } from "./actions";
 
 interface LoginPageProps {
   searchParams: Promise<{ error?: string }>;
@@ -10,19 +10,19 @@ export default async function LoginPage({
   const { error } = await searchParams;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-stone-950 px-6">
-      <section className="w-full max-w-md rounded-3xl border border-white/10 bg-stone-900 p-8 shadow-2xl">
+    <main className="flex min-h-screen items-center justify-center bg-[#101112] px-6">
+      <section className="w-full max-w-md rounded-3xl border border-white/10 bg-[#191A1C] p-8 shadow-2xl">
         <div className="mb-8">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-amber-400">
-            EVENTOS
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-[#D8BD8B]">
+            EVORA
           </p>
 
           <h1 className="mt-3 text-3xl font-semibold text-white">
-            Iniciar sesion
+            Iniciar sesión
           </h1>
 
           <p className="mt-2 text-sm text-stone-400">
-            Accede al panel de administracion.
+            Accede al panel de administración.
           </p>
         </div>
 
@@ -35,7 +35,7 @@ export default async function LoginPage({
         <form action={loginAction} className="space-y-5">
           <div>
             <label htmlFor="email" className="text-sm text-stone-300">
-              Correo electronico
+              Correo electrónico
             </label>
 
             <input
@@ -45,13 +45,13 @@ export default async function LoginPage({
               autoComplete="username"
               required
               maxLength={254}
-              className="mt-2 w-full rounded-xl border border-stone-700 bg-stone-800 px-4 py-3 text-white outline-none focus:border-amber-400"
+              className="mt-2 w-full rounded-xl border border-stone-700 bg-stone-800 px-4 py-3 text-white outline-none focus:border-[#D8BD8B]"
             />
           </div>
 
           <div>
             <label htmlFor="password" className="text-sm text-stone-300">
-              Contrasena
+              Contraseña
             </label>
 
             <input
@@ -61,15 +61,15 @@ export default async function LoginPage({
               autoComplete="current-password"
               required
               maxLength={128}
-              className="mt-2 w-full rounded-xl border border-stone-700 bg-stone-800 px-4 py-3 text-white outline-none focus:border-amber-400"
+              className="mt-2 w-full rounded-xl border border-stone-700 bg-stone-800 px-4 py-3 text-white outline-none focus:border-[#D8BD8B]"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full rounded-xl bg-amber-400 px-4 py-3 font-semibold text-stone-950 transition hover:bg-amber-300"
+            className="w-full rounded-xl bg-[#D8BD8B] px-4 py-3 font-semibold text-stone-950 transition hover:bg-[#E7D1A9]"
           >
-            Iniciar sesion
+            Iniciar sesión
           </button>
         </form>
 

@@ -1,4 +1,4 @@
-﻿# EVENTOS
+# EVORA
 
 A full-stack event management and collaborative photo-sharing platform designed for weddings and special celebrations.
 
@@ -10,12 +10,12 @@ Developed by **Kevin Monroy**.
 ![Supabase](https://img.shields.io/badge/Supabase-181818?style=flat-square&logo=supabase)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![CI](https://github.com/kevinmonroy1/EVENTOS/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/kevinmonroy1/EVORA/actions/workflows/ci.yml/badge.svg)
 ![Unit Tests](https://img.shields.io/badge/Unit_Tests-43-brightgreen?style=flat-square)
 
 ## Overview
 
-EVENTOS provides a centralized platform for managing events, organizing guest participation, and collecting photographs through QR-based access.
+EVORA provides a centralized platform for managing events, organizing guest participation, and collecting photographs through QR-based access.
 
 The project demonstrates full-stack development, modular architecture, database design, authentication, input validation, automated testing, and continuous integration.
 
@@ -124,8 +124,8 @@ The project includes:
 
 ### Installation
 
-    git clone https://github.com/kevinmonroy1/EVENTOS.git
-    cd EVENTOS
+    git clone https://github.com/kevinmonroy1/EVORA.git
+    cd EVORA
     npm ci
 
 Create a local environment file using .env.example
